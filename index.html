@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UAE School Inspection Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --uae-red: #C8102E;
+      --uae-green: #009639;
+      --uae-black: #1A1A1A;
+      --uae-white: #FAFAF8;
+      --gold: #C5A55A;
+      --gold-light: #F5ECD7;
+      --surface: #FFFFFF;
+      --border: #D4D0C8;
+      --border-light: #E8E4DC;
+      --text-primary: #1A1A1A;
+      --text-secondary: #5C5850;
+      --text-muted: #8A857C;
+      --outstanding: #006B3F;
+      --very-good: #2E8B57;
+      --good: #4A90A4;
+      --acceptable: #D4A017;
+      --weak: #CC6633;
+      --very-weak: #B22222;
+      --section-bg: #F7F5F0;
+      --radius: 8px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.06);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif;
+      background: var(--section-bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--uae-black) 0%, #2C2C2C 100%);
+      color: white;
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 0;
+      justify-content: center;
+    }
+
+    .flag-stripe {
+      height: 4px;
+      flex: 1;
+    }
+
+    .flag-stripe.green { background: var(--uae-green); }
+    .flag-stripe.white { background: white; }
+    .flag-stripe.black { background: var(--uae-black); }
+    .flag-stripe.red {
+      background: var(--uae-red);
+      width: 12px;
+      height: 4px;
+      flex: none;
+    }
+
+    .header-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px 32px 24px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .header-subtitle {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* Progress bar */
+    .progress-bar-container {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 32px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .progress-bar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 3px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+
+    .progress-text {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.6);
+      white-space: nowrap;
+    }
+
+    /* Main */
+    .main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    /* School info section */
+    .school-info {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-light);
+    }
+
+    .school-info h2 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.25rem;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--gold-light);
+      color: var(--uae-black);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .field-grid .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background: var(--uae-white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(197,165,90,0.15);
+    }
+
+    .field-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* Performance Standard Section */
+    .ps-section {
+      background: var(--surface);
+      border-radius: var(--radius);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+    }
+
+    .ps-header {
+      padding: 20px 28px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: background 0.2s;
+      user-select: none;
+    }
+
+    .ps-header:hover {
+      background: rgba(197,165,90,0.04);
+    }
+
+    .ps-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Source Serif 4', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .ps-1 .ps-number { background: #8B4513; }
+    .ps-2 .ps-number { background: #4A6741; }
+    .ps-3 .ps-number { background: #2E5090; }
+    .ps-4 .ps-number { background: #6B4C8A; }
+    .ps-5 .ps-number { background: #8A6B3D; }
+    .ps-6 .ps-number { background: #4A4A4A; }
+
+    .ps-title-group { flex: 1; }
+
+    .ps-title {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ps-indicator-count {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .ps-chevron {
+      width: 24px;
+      height: 24px;
+      color: var(--text-muted);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .ps-section.open .ps-chevron {
+      transform: rotate(180deg);
+    }
+
+    .ps-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .ps-section.open .ps-body {
+      max-height: 5000px;
+    }
+
+    .ps-body-inner {
+      padding: 0 28px 28px;
+    }
+
+    /* Indicator */
+    .indicator {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: var(--section-bg);
+      border-radius: 6px;
+      border-left: 3px solid var(--border);
+    }
+
+    .ps-1 .indicator { border-left-color: #8B4513; }
+    .ps-2 .indicator { border-left-color: #4A6741; }
+    .ps-3 .indicator { border-left-color: #2E5090; }
+    .ps-4 .indicator { border-left-color: #6B4C8A; }
+    .ps-5 .indicator { border-left-color: #8A6B3D; }
+    .ps-6 .indicator { border-left-color: #4A4A4A; }
+
+    .indicator:last-child { margin-bottom: 0; }
+
+    .indicator-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .indicator-code {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 8px;
+    }
+
+    /* Rating scale */
+    .rating-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .rating-btn {
+      flex: 1;
+      min-width: 100px;
+      padding: 10px 8px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      background: white;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .rating-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .rating-btn.selected {
+      color: white;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .rating-btn[data-value="6"].selected { background: var(--outstanding); border-color: var(--outstanding); }
+    .rating-btn[data-value="5"].selected { background: var(--very-good); border-color: var(--very-good); }
+    .rating-btn[data-value="4"].selected { background: var(--good); border-color: var(--good); }
+    .rating-btn[data-value="3"].selected { background: var(--acceptable); border-color: var(--acceptable); }
+    .rating-btn[data-value="2"].selected { background: var(--weak); border-color: var(--weak); }
+    .rating-btn[data-value="1"].selected { background: var(--very-weak); border-color: var(--very-weak); }
+
+    .indicator-evidence {
+      margin-top: 8px;
+    }
+
+    .indicator-evidence textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      background: white;
+      resize: vertical;
+      min-height: 60px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .indicator-evidence textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(197,165,90,0.15);
+    }
+
+    .indicator-evidence label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* Overall section */
+    .overall-section {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-top: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-light);
+    }
+
+    .overall-section h2 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.25rem;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--gold-light);
+    }
+
+    /* Submit */
+    .submit-section {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, var(--uae-black) 0%, #333 100%);
+      color: white;
+      padding: 16px 64px;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gold);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      z-index: 1000;
+      transition: transform 0.4s ease;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.success { background: var(--outstanding); color: white; }
+    .toast.error { background: var(--very-weak); color: white; }
+
+    /* Rating legend */
+    .rating-legend {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      background: var(--section-bg);
+      border-radius: 6px;
+      font-size: 0.72rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .field-grid { grid-template-columns: 1fr; }
+      .rating-row { gap: 4px; }
+      .rating-btn { min-width: 70px; font-size: 0.7rem; padding: 8px 4px; }
+      .main { padding: 16px 12px 60px; }
+      .school-info, .overall-section { padding: 20px; }
+      .ps-header { padding: 16px; }
+      .ps-body-inner { padding: 0 16px 20px; }
+      .indicator { padding: 14px; }
+      .header h1 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-top">
+      <span class="flag-stripe green"></span>
+      <span class="flag-stripe white"></span>
+      <span class="flag-stripe black"></span>
+    </div>
+    <div class="header-content">
+      <h1>UAE School Inspection Form</h1>
+      <div class="header-subtitle">United Arab Emirates School Inspection Framework</div>
+    </div>
+    <div class="progress-bar-container">
+      <div class="progress-bar-inner">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-text" id="progressText">0 / 17 indicators rated</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- School Information -->
+    <section class="school-info">
+      <h2>School Information</h2>
+      <div class="field-grid">
+        <div class="field-group">
+          <label for="schoolName">School Name *</label>
+          <input type="text" id="schoolName" name="schoolName" required placeholder="e.g. Al Noor International School">
+        </div>
+        <div class="field-group">
+          <label for="emirate">Emirate *</label>
+          <select id="emirate" name="emirate" required>
+            <option value="">Select Emirate</option>
+            <option value="Abu Dhabi">Abu Dhabi</option>
+            <option value="Dubai">Dubai</option>
+            <option value="Sharjah">Sharjah</option>
+            <option value="Ajman">Ajman</option>
+            <option value="Umm Al Quwain">Umm Al Quwain</option>
+            <option value="Ras Al Khaimah">Ras Al Khaimah</option>
+            <option value="Fujairah">Fujairah</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="curriculum">Curriculum *</label>
+          <select id="curriculum" name="curriculum" required>
+            <option value="">Select Curriculum</option>
+            <option value="MoE">MoE (Ministry of Education)</option>
+            <option value="British">British</option>
+            <option value="American">American</option>
+            <option value="IB">IB (International Baccalaureate)</option>
+            <option value="Indian">Indian (CBSE/ICSE)</option>
+            <option value="French">French</option>
+            <option value="Canadian">Canadian</option>
+            <option value="German">German</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="phases">Phase/Grades *</label>
+          <select id="phases" name="phases" required>
+            <option value="">Select Phase</option>
+            <option value="KG-5">KG – Grade 5</option>
+            <option value="KG-8">KG – Grade 8</option>
+            <option value="KG-12">KG – Grade 12</option>
+            <option value="6-12">Grade 6 – Grade 12</option>
+            <option value="9-12">Grade 9 – Grade 12</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="inspectorName">Lead Inspector *</label>
+          <input type="text" id="inspectorName" name="inspectorName" required placeholder="Full name">
+        </div>
+        <div class="field-group">
+          <label for="inspectionDate">Inspection Date *</label>
+          <input type="date" id="inspectionDate" name="inspectionDate" required>
+        </div>
+        <div class="field-group">
+          <label for="totalStudents">Total Students</label>
+          <input type="number" id="totalStudents" name="totalStudents" placeholder="e.g. 1200">
+        </div>
+        <div class="field-group">
+          <label for="previousRating">Previous Overall Rating</label>
+          <select id="previousRating" name="previousRating">
+            <option value="">Select Previous Rating</option>
+            <option value="Outstanding">Outstanding</option>
+            <option value="Very Good">Very Good</option>
+            <option value="Good">Good</option>
+            <option value="Acceptable">Acceptable</option>
+            <option value="Weak">Weak</option>
+            <option value="Very Weak">Very Weak</option>
+            <option value="First Inspection">First Inspection</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rating Legend -->
+    <div class="rating-legend">
+      <span style="font-weight:600; color:var(--text-secondary); margin-right:4px;">Rating Scale:</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--outstanding)"></span> Outstanding (6)</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--very-good)"></span> Very Good (5)</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--good)"></span> Good (4)</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--acceptable)"></span> Acceptable (3)</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--weak)"></span> Weak (2)</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--very-weak)"></span> Very Weak (1)</span>
+    </div>
+
+    <!-- PS1: Students' Achievement -->
+    <section class="ps-section ps-1" id="ps1">
+      <div class="ps-header" onclick="toggleSection('ps1')">
+        <div class="ps-number">1</div>
+        <div class="ps-title-group">
+          <div class="ps-title">Students' Achievement</div>
+          <div class="ps-indicator-count">3 indicators</div>
+        </div>
+        <svg class="ps-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="ps-body">
+        <div class="ps-body-inner">
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">1.1</span>Attainment</div>
+            <div class="rating-row" data-indicator="1_1_attainment"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_1_1" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">1.2</span>Progress</div>
+            <div class="rating-row" data-indicator="1_2_progress"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_1_2" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">1.3</span>Learning Skills</div>
+            <div class="rating-row" data-indicator="1_3_learning_skills"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_1_3" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PS2: Students' Personal and Social Development -->
+    <section class="ps-section ps-2" id="ps2">
+      <div class="ps-header" onclick="toggleSection('ps2')">
+        <div class="ps-number">2</div>
+        <div class="ps-title-group">
+          <div class="ps-title">Students' Personal and Social Development, and Innovation Skills</div>
+          <div class="ps-indicator-count">4 indicators</div>
+        </div>
+        <svg class="ps-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="ps-body">
+        <div class="ps-body-inner">
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">2.1</span>Personal development</div>
+            <div class="rating-row" data-indicator="2_1_personal_development"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_2_1" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">2.2</span>Understanding of Islamic values and awareness of Emirati and world cultures</div>
+            <div class="rating-row" data-indicator="2_2_islamic_values_culture"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_2_2" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">2.3</span>Social responsibility and innovation skills</div>
+            <div class="rating-row" data-indicator="2_3_social_responsibility"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_2_3" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">2.4</span>Attitudes and behaviour</div>
+            <div class="rating-row" data-indicator="2_4_attitudes_behaviour"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_2_4" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PS3: Teaching and Assessment -->
+    <section class="ps-section ps-3" id="ps3">
+      <div class="ps-header" onclick="toggleSection('ps3')">
+        <div class="ps-number">3</div>
+        <div class="ps-title-group">
+          <div class="ps-title">Teaching and Assessment</div>
+          <div class="ps-indicator-count">3 indicators</div>
+        </div>
+        <svg class="ps-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="ps-body">
+        <div class="ps-body-inner">
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">3.1</span>Teaching for effective learning</div>
+            <div class="rating-row" data-indicator="3_1_teaching_effective_learning"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_3_1" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">3.2</span>Assessment</div>
+            <div class="rating-row" data-indicator="3_2_assessment"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_3_2" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">3.3</span>Meeting the needs of all students (differentiation)</div>
+            <div class="rating-row" data-indicator="3_3_differentiation"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_3_3" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PS4: Curriculum -->
+    <section class="ps-section ps-4" id="ps4">
+      <div class="ps-header" onclick="toggleSection('ps4')">
+        <div class="ps-number">4</div>
+        <div class="ps-title-group">
+          <div class="ps-title">Curriculum</div>
+          <div class="ps-indicator-count">2 indicators</div>
+        </div>
+        <svg class="ps-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="ps-body">
+        <div class="ps-body-inner">
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">4.1</span>Curriculum design and implementation</div>
+            <div class="rating-row" data-indicator="4_1_curriculum_design"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_4_1" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">4.2</span>Curriculum adaptation</div>
+            <div class="rating-row" data-indicator="4_2_curriculum_adaptation"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_4_2" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PS5: Protection, Care, Guidance and Support -->
+    <section class="ps-section ps-5" id="ps5">
+      <div class="ps-header" onclick="toggleSection('ps5')">
+        <div class="ps-number">5</div>
+        <div class="ps-title-group">
+          <div class="ps-title">The Protection, Care, Guidance and Support of Students</div>
+          <div class="ps-indicator-count">2 indicators</div>
+        </div>
+        <svg class="ps-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="ps-body">
+        <div class="ps-body-inner">
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">5.1</span>Health and safety, including child protection arrangements</div>
+            <div class="rating-row" data-indicator="5_1_health_safety"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_5_1" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">5.2</span>Care and support</div>
+            <div class="rating-row" data-indicator="5_2_care_support"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_5_2" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PS6: Leadership and Management -->
+    <section class="ps-section ps-6" id="ps6">
+      <div class="ps-header" onclick="toggleSection('ps6')">
+        <div class="ps-number">6</div>
+        <div class="ps-title-group">
+          <div class="ps-title">Leadership and Management</div>
+          <div class="ps-indicator-count">3 indicators</div>
+        </div>
+        <svg class="ps-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="ps-body">
+        <div class="ps-body-inner">
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">6.1</span>The effectiveness of leadership</div>
+            <div class="rating-row" data-indicator="6_1_leadership_effectiveness"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_6_1" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">6.2</span>Self-evaluation and improvement planning</div>
+            <div class="rating-row" data-indicator="6_2_self_evaluation"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_6_2" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+          <div class="indicator">
+            <div class="indicator-title"><span class="indicator-code">6.3</span>Partnerships with parents and the community</div>
+            <div class="rating-row" data-indicator="6_3_partnerships"></div>
+            <div class="indicator-evidence"><label>Evidence / Key observations</label><textarea name="evidence_6_3" placeholder="Summarise evidence for this judgement..."></textarea></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overall Judgement -->
+    <section class="overall-section">
+      <h2>Overall Performance Judgement</h2>
+      <div class="indicator" style="border-left-color: var(--gold);">
+        <div class="indicator-title">Overall school performance</div>
+        <div class="rating-row" data-indicator="overall_performance"></div>
+      </div>
+      <div class="field-grid" style="margin-top:20px;">
+        <div class="field-group full-width">
+          <label for="keyStrengths">Key Strengths</label>
+          <textarea id="keyStrengths" name="keyStrengths" rows="4" placeholder="List the school's main strengths identified during the inspection..."></textarea>
+        </div>
+        <div class="field-group full-width">
+          <label for="areasForImprovement">Key Recommendations for Improvement</label>
+          <textarea id="areasForImprovement" name="areasForImprovement" rows="4" placeholder="List the school's main areas requiring improvement..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Submit -->
+    <div class="submit-section">
+      <button class="submit-btn" id="submitBtn" onclick="submitForm()">Submit Inspection Report</button>
+    </div>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // === CONFIGURATION ===
+    // Replace this URL with your Power Automate HTTP trigger URL
+    const WEBHOOK_URL = 'YOUR_POWER_AUTOMATE_WEBHOOK_URL';
+
+    // === Rating buttons ===
+    const ratings = [
+      { value: 6, label: 'Outstanding' },
+      { value: 5, label: 'Very Good' },
+      { value: 4, label: 'Good' },
+      { value: 3, label: 'Acceptable' },
+      { value: 2, label: 'Weak' },
+      { value: 1, label: 'Very Weak' }
+    ];
+
+    // Build all rating rows
+    document.querySelectorAll('.rating-row').forEach(row => {
+      const indicator = row.dataset.indicator;
+      ratings.forEach(r => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rating-btn';
+        btn.dataset.value = r.value;
+        btn.dataset.indicator = indicator;
+        btn.textContent = r.label;
+        btn.addEventListener('click', () => selectRating(btn, indicator, r.value));
+        row.appendChild(btn);
+      });
+    });
+
+    // State
+    const ratingState = {};
+
+    function selectRating(btn, indicator, value) {
+      // Deselect siblings
+      btn.parentElement.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      ratingState[indicator] = value;
+      updateProgress();
+    }
+
+    // Section toggle
+    function toggleSection(id) {
+      const section = document.getElementById(id);
+      section.classList.toggle('open');
+    }
+
+    // Open first section by default
+    document.getElementById('ps1').classList.add('open');
+
+    // Progress
+    const totalIndicators = document.querySelectorAll('.rating-row[data-indicator]').length;
+
+    function updateProgress() {
+      const rated = Object.keys(ratingState).length;
+      const pct = Math.round((rated / totalIndicators) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressText').textContent = rated + ' / ' + totalIndicators + ' indicators rated';
+    }
+
+    // Toast
+    function showToast(msg, type) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = 'toast ' + type + ' show';
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    // Submit
+    async function submitForm() {
+      // Validate required fields
+      const schoolName = document.getElementById('schoolName').value.trim();
+      const emirate = document.getElementById('emirate').value;
+      const curriculum = document.getElementById('curriculum').value;
+      const phases = document.getElementById('phases').value;
+      const inspectorName = document.getElementById('inspectorName').value.trim();
+      const inspectionDate = document.getElementById('inspectionDate').value;
+
+      if (!schoolName || !emirate || !curriculum || !phases || !inspectorName || !inspectionDate) {
+        showToast('Please fill in all required school information fields.', 'error');
+        return;
+      }
+
+      // Check all 17 indicators are rated
+      const indicatorRows = document.querySelectorAll('.rating-row[data-indicator]');
+      let missingIndicators = [];
+      indicatorRows.forEach(row => {
+        if (!ratingState[row.dataset.indicator]) {
+          missingIndicators.push(row.dataset.indicator);
+        }
+      });
+
+      if (missingIndicators.length > 0) {
+        showToast(`Please rate all indicators. ${missingIndicators.length} remaining.`, 'error');
+        return;
+      }
+
+      // Build payload
+      const payload = {
+        // School Info
+        schoolName,
+        emirate,
+        curriculum,
+        phases,
+        inspectorName,
+        inspectionDate,
+        totalStudents: document.getElementById('totalStudents').value || '',
+        previousRating: document.getElementById('previousRating').value || '',
+
+        // Ratings (numeric 1-6)
+        ...ratingState,
+
+        // Evidence
+        evidence_1_1: document.querySelector('[name="evidence_1_1"]').value,
+        evidence_1_2: document.querySelector('[name="evidence_1_2"]').value,
+        evidence_1_3: document.querySelector('[name="evidence_1_3"]').value,
+        evidence_2_1: document.querySelector('[name="evidence_2_1"]').value,
+        evidence_2_2: document.querySelector('[name="evidence_2_2"]').value,
+        evidence_2_3: document.querySelector('[name="evidence_2_3"]').value,
+        evidence_2_4: document.querySelector('[name="evidence_2_4"]').value,
+        evidence_3_1: document.querySelector('[name="evidence_3_1"]').value,
+        evidence_3_2: document.querySelector('[name="evidence_3_2"]').value,
+        evidence_3_3: document.querySelector('[name="evidence_3_3"]').value,
+        evidence_4_1: document.querySelector('[name="evidence_4_1"]').value,
+        evidence_4_2: document.querySelector('[name="evidence_4_2"]').value,
+        evidence_5_1: document.querySelector('[name="evidence_5_1"]').value,
+        evidence_5_2: document.querySelector('[name="evidence_5_2"]').value,
+        evidence_6_1: document.querySelector('[name="evidence_6_1"]').value,
+        evidence_6_2: document.querySelector('[name="evidence_6_2"]').value,
+        evidence_6_3: document.querySelector('[name="evidence_6_3"]').value,
+
+        // Overall
+        keyStrengths: document.getElementById('keyStrengths').value,
+        areasForImprovement: document.getElementById('areasForImprovement').value,
+
+        // Metadata
+        submittedAt: new Date().toISOString()
+      };
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          showToast('Inspection report submitted successfully!', 'success');
+          btn.textContent = 'Submitted ✓';
+        } else {
+          throw new Error('Server responded with ' + res.status);
+        }
+      } catch (err) {
+        console.error('Submission error:', err);
+        showToast('Submission failed. Check your webhook URL and try again.', 'error');
+        btn.disabled = false;
+        btn.textContent = 'Submit Inspection Report';
+      }
+    }
+
+    // Set today's date as default
+    document.getElementById('inspectionDate').valueAsDate = new Date();
+  </script>
+
+</body>
+</html>
